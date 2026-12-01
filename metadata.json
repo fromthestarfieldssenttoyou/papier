@@ -1,0 +1,6 @@
+{
+  "name": "Papier Notes",
+  "description": "A cute, minimalist, stationery-inspired digital notebook app with rich-text sheets, interactive stickers, PDF export, and Google Drive sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

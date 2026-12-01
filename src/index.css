@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif-paper: 'Cardo', Georgia, serif;
+    --font-sans-paper: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-hand-paper: 'Caveat', cursive;
+    --font-mono-retro: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans-paper);
+    background-color: #ffffff;
+    color: #5d5551;
+  }
+}
+
+/* Custom rich-text writing sheet styles */
+.papier-prose {
+  outline: none;
+  word-break: break-word;
+}
+
+.papier-prose h1 {
+  font-size: 1.75em;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 0.45em;
+  color: #463f3b;
+}
+
+.papier-prose h2 {
+  font-size: 1.35em;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 0.5em;
+  margin-bottom: 0.35em;
+  color: #524a46;
+}
+
+.papier-prose p {
+  margin-bottom: var(--paragraph-spacing, 12px);
+}
+
+.papier-prose ul {
+  list-style-type: disc;
+  padding-left: 1.5em;
+  margin-bottom: var(--paragraph-spacing, 12px);
+}
+
+.papier-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5em;
+  margin-bottom: var(--paragraph-spacing, 12px);
+}
+
+.papier-prose li {
+  margin-bottom: 0.25em;
+}
+
+/* Paper textures */
+.paper-cream-ruled {
+  background-color: #fdfbf7;
+  background-image: linear-gradient(to bottom, transparent calc(100% - 1px), rgba(183, 177, 173, 0.36) calc(100% - 1px));
+  background-size: 100% 32px;
+}
+
+.paper-dot-grid {
+  background-color: #ffffff;
+  background-image: radial-gradient(rgba(130, 120, 115, 0.35) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.paper-grid {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(183, 177, 173, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(183, 177, 173, 0.25) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.paper-blank {
+  background-color: #ffffff;
+}
+
+/* Official Google Sign-In Material Button styling */
+.gsi-material-button {
+  user-select: none;
+  appearance: none;
+  background-color: #ffffff;
+  border: 1px solid #5d5551;
+  border-radius: 9999px;
+  box-sizing: border-box;
+  color: #5d5551;
+  cursor: pointer;
+  font-family: var(--font-sans-paper);
+  font-size: 13px;
+  font-weight: 500;
+  height: 40px;
+  letter-spacing: 0.15px;
+  outline: none;
+  overflow: hidden;
+  padding: 0 16px;
+  position: relative;
+  text-align: center;
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms;
+  vertical-align: middle;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gsi-material-button:hover:not(:disabled) {
+  background-color: #faf8f7;
+  box-shadow: 0 1px 3px rgba(93, 85, 81, 0.14);
+}
+
+.gsi-material-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.gsi-material-button-content-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gsi-material-button-icon {
+  height: 18px;
+  width: 18px;
+  flex-shrink: 0;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d9d3cf;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b7b1ad;
+}
+
+/* Print / Save-as-PDF Styles */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    display: block !important;
+  }
+
+  .print-page-break {
+    page-break-after: always;
+    break-after: page;
+  }
+}
